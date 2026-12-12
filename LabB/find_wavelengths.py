@@ -17,7 +17,7 @@ intervals = {
     40: {'up': (275, 335), 'down': (1600, 1650)},
     50: {'up': (400, 455), 'down': (1190, 1250)},
     60: {'up': (510, 575), 'down': (920, 1000)},
-    70: {'up': (645, 675), 'down': (735, 765)},
+    70: {'up': (645, 675), 'down': None}
 }
 
 time_sec, w2, w4 = [], [], []
@@ -89,11 +89,11 @@ for temp, bounds in intervals.items():
     print(f"Approx. {temp}°C | {t_up:14.6f} | {t_dn_str:<15} | {b_up:14.6f} | {b_dn_str:<15}")
 
 # Plot horizontal lines over the curves
-fig, axes = plt.subplots(2, 1, figsize=(12, 7), sharex=True)
+fig, axes = plt.subplots(2, 1, figsize=(12, 7))
 
 configs = [
-    (axes[0], s2, 3, '#ff7f0e', 'S2 (FBG_T - Hotplate)'),
-    (axes[1], s4, 4, '#d62728', 'S4 (FBG_B1 - Bimetallic)')
+    (axes[0], s2, 3, '#ff7f0e', 'S2 (FBG_T)'),
+    (axes[1], s4, 4, '#d62728', 'S4 (FBG_B1)')
 ]
 
 for ax, raw, col_idx, color, title in configs:
@@ -113,5 +113,6 @@ for ax, raw, col_idx, color, title in configs:
 
 axes[-1].set_xlim(x_start, x_end)
 axes[-1].set_xlabel('Elapsed Time (s)')
-plt.tight_layout()
+axes[-2].set_xlim(x_start, x_end)
+axes[-2].set_xlabel('Elapsed Time (s)')
 plt.show()
